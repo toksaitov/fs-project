@@ -2,7 +2,7 @@ COM 341, Operating Systems
 ==========================
 # Project #3
 
-![Visualizing a File System Data Structure](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/fs-project/fsviz_output.png)
+![Visualizing a File System Data Structure](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/fs-project/fsviz_output.png)
 
 After building the most basic user-space programs such as a toy shell, a task information utility, and basic file and text manipulation programs, thanks to your hard work on the course, the infamous instructor [Sergei Rachmiroff](https://i.imgur.com/hLHngQQ.jpg) has decided to move to yet another challenging element of any decent operating system: a file system. Sergei decided not to go with some existing famous file system from the `fat` or `ext` family, instead creating his own design. He created what he called KRFFS, based on the first-fit linked list memory allocator presented in the book _The C Programming Language_ by Brian Kernighan and Dennis Ritchie, mostly because he was a big fan of K&R and their book that popularized the C language (and the tradition to write hello-world as a first program). KRFFS stands for Kernighan's and Ritchie's File File System. The term "File File System" means that currently it is a file system that uses a simple file as backing storage and not a real storage device. It also utilizes [FUSE](https://github.com/libfuse/libfuse) to build and run a file system driver in userspace. Using FUSE and a file as a disk simplifies the compilation process and allows any existing Unix-like system to be used for development, debugging, and testing, improving the overall iteration time. Hopefully, one day, when the system is ready and can use real disk storage, KRFFS will turn to KRFS as it will be a file system to manage a disk, not a file system to manage a file.
 
@@ -42,7 +42,7 @@ To remove compiled files:
 
 1. Create an empty 10-megabyte file `file_system.krffs` and initialize a new KRFFS file system on it with the compiled `mkfs.krffs` utility. You can also change the size to anything else reasonable. Remember that on the server you are using a shared environment.
 
-        dd if=/dev/zero of=file_system.krffs bs=1048576 count=1
+        dd if=/dev/zero of=file_system.krffs bs=1048576 count=10
         ./mkfs.krffs file_system.krffs
 
    You can do the same by calling a helper script.
@@ -96,14 +96,14 @@ To remove compiled files:
         mkdir sample_dir # Huh?
         ...
 
-4. Leave the `mount_point` directory and unmount it.
+4. Leave the `mount_point` directory and unmount it. On GNU/Linux systems, such as our course server, the `fusermount` command unmounts FUSE mount points without administrative privileges.
 
         cd ..
-        sudo umount mount_point
-
-   On some operating systems, a `fusermount` command can be used to unmount FUSE mount points without administrative privileges.
-
         fusermount -u mount_point
+
+   On other operating systems, use the `umount` command. It may require administrative privileges.
+
+        sudo umount mount_point
 
 5. Visualize the file system structure with the `fsviz.krffs` program. The program uses the termbox2 [library](https://github.com/termbox/termbox2) to create an interactive interface. You can scroll with arrow keys if the visualization is too wide. Press CTRL+C to exit the program.
 
